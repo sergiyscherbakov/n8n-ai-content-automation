@@ -1,0 +1,10 @@
+# Video files
+*.mp4
+*.avi
+*.mov
+
+# Claude Code files
+.claude/
+
+# System files
+System prompt.txt
