@@ -1,0 +1,70 @@
+{
+  "name": "get_podcast",
+  "nodes": [
+    {
+      "parameters": {
+        "workflowInputs": {
+          "values": [
+            {
+              "name": "podcast_text"
+            }
+          ]
+        }
+      },
+      "id": "c055762a-8fe7-4141-a639-df2372f30060",
+      "typeVersion": 1.1,
+      "name": "When Executed by Another Workflow",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "position": [
+        272,
+        352
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "audio",
+        "input": "={{ $json.podcast_text }}",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 1.8,
+      "position": [
+        480,
+        352
+      ],
+      "id": "21c594c8-a5bc-4435-b7f6-cae655ba2ae4",
+      "name": "Generate audio",
+      "credentials": {
+        "openAiApi": {
+          "id": "HgwRpvo1QV2mDmEq",
+          "name": "OpenAi account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When Executed by Another Workflow": {
+      "main": [
+        [
+          {
+            "node": "Generate audio",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "d640cc1d-615e-48e9-a52e-54baef4c720d",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "6cc36cfc3ba1501e800222f5e28c5190d11ec8cfd1d8e1340c28d89c8328890d"
+  },
+  "id": "utiPpZz6aWbnKbyf",
+  "tags": []
+}

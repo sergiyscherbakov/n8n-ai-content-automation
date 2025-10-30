@@ -1,0 +1,139 @@
+{
+  "name": "get_Image",
+  "nodes": [
+    {
+      "parameters": {
+        "path": "d32fb0e6-8cb8-4de4-9f8a-342586f34aae"
+      },
+      "type": "@n8n/n8n-nodes-langchain.mcpTrigger",
+      "typeVersion": 2,
+      "position": [0, 0],
+      "id": "71813943-668d-4c26-9271-2c7e37ded7f3",
+      "name": "MCP Server Trigger",
+      "webhookId": "d32fb0e6-8cb8-4de4-9f8a-342586f34aae",
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "workflowInputs": {
+          "values": [
+            { "name": "prompt" }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "position": [32, -192],
+      "id": "ada6c1f5-f2ec-4b7f-8d84-ca7c337d3666",
+      "name": "When Executed by Another Workflow"
+    },
+    {
+      "parameters": {
+        "resource": "image",
+        "model": "gpt-image-1",
+        "prompt": "={{ $json.prompt }}",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 1.8,
+      "position": [240, -192],
+      "id": "16fccf26-dd2e-4119-ade8-e2c58af6d179",
+      "name": "Generate an image",
+      "credentials": {
+        "openAiApi": {
+          "id": "HgwRpvo1QV2mDmEq",
+          "name": "OpenAi account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "description": "викликай цей інструмент коли треба створити подкаст. get_podcast",
+        "workflowId": {
+          "__rl": true,
+          "value": "utiPpZz6aWbnKbyf",
+          "mode": "list",
+          "cachedResultName": "get_podcast"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "podcast_text": "надай весь текст на оснві якго треба створити подкаст"
+          },
+          "matchingColumns": ["podcast_text"],
+          "schema": [
+            {
+              "id": "podcast_text",
+              "displayName": "podcast_text",
+              "type": "string",
+              "display": true,
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.toolWorkflow",
+      "typeVersion": 2.2,
+      "position": [400, 0],
+      "id": "69101e56-9965-4154-aab6-555bb6f8d7a1",
+      "name": "get_podcast"
+    },
+    {
+      "parameters": {
+        "description": "Використвуй цей інструмент кли небхідно згенерувати зображення. get_Image",
+        "workflowId": {
+          "__rl": true,
+          "value": "v77Kcz5J6kwyROFm",
+          "mode": "list",
+          "cachedResultName": "get_Image"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "prompt": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('prompt', `Надай  тільки промпт длягенерації зображення анг мовою`, 'string') }}"
+          },
+          "matchingColumns": ["prompt"],
+          "schema": [
+            {
+              "id": "prompt",
+              "displayName": "prompt",
+              "type": "string",
+              "display": true,
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.toolWorkflow",
+      "typeVersion": 2.2,
+      "position": [-256, -112],
+      "id": "e68b22f2-68b4-490d-aa79-bd2960be1728",
+      "name": "get_Image"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When Executed by Another Workflow": {
+      "main": [[{ "node": "Generate an image", "type": "main", "index": 0 }]]
+    },
+    "get_podcast": {
+      "ai_tool": [[{ "node": "MCP Server Trigger", "type": "ai_tool", "index": 0 }]]
+    },
+    "get_Image": {
+      "ai_tool": [[{ "node": "MCP Server Trigger", "type": "ai_tool", "index": 0 }]]
+    }
+  },
+  "active": true,
+  "settings": { "executionOrder": "v1" },
+  "versionId": "824d4327-61cd-47eb-9fa9-dc68fa688d08",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "6cc36cfc3ba1501e800222f5e28c5190d11ec8cfd1d8e1340c28d89c8328890d"
+  },
+  "id": "v77Kcz5J6kwyROFm",
+  "tags": []
+}
